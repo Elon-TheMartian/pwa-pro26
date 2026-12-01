@@ -1,0 +1,66 @@
+@import 'tailwindcss';
+
+/* Base responsive & mobile touch guardrails */
+@layer base {
+    html {
+        font-size: clamp(14px, 0.85rem + 0.15vw, 16px);
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow-x: hidden;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    button,
+    a,
+    input,
+    select,
+    textarea {
+        touch-action: manipulation;
+    }
+}
+
+/* Hide white/native number spinners & date indicators */
+input[type='date']::-webkit-calendar-picker-indicator {
+    display: none;
+    -webkit-appearance: none;
+}
+
+.no-date-icon::-webkit-calendar-picker-indicator {
+    display: none;
+    -webkit-appearance: none;
+}
+
+.no-spinner::-webkit-outer-spin-button,
+.no-spinner::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.no-spinner[type='number'] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+/* Theme toggle ke waqt staggered/50-50 flash aur slow color fade roknay ke liye */
+html,
+body,
+#root,
+.theme-surface,
+.theme-card,
+.bottom-nav-dock {
+    transition:
+        background-color 90ms linear,
+        color 90ms linear,
+        border-color 90ms linear;
+}
+
+/* Agar bilkul zero-jhatka instant snap chahiye to duration 0ms rakho */
+.no-theme-jhatka,
+.no-theme-jhatka * {
+    transition-property: none !important;
+    animation-duration: 0.01ms !important;
+}
