@@ -49,6 +49,17 @@ export default function App() {
             return 'light';
         }
     }); // 'light' | 'dark'
+    const [isThemeSwitching, setIsThemeSwitching] = useState(false);
+
+    const toggleTheme = () => {
+        setIsThemeSwitching(true);
+
+        setTheme((current) => (current === 'light' ? 'dark' : 'light'));
+
+        window.setTimeout(() => {
+            setIsThemeSwitching(false);
+        }, 80);
+    };
     const [activeTab, setActiveTab] = useState(() => {
         try {
             const savedTab = localStorage.getItem('pharmascan_active_tab');
@@ -121,6 +132,7 @@ export default function App() {
 
     useEffect(() => {
         if (licenseState.status === 'expired') {
+            
             setShowLicenseModal(true);
         }
     }, [licenseState.status]);
@@ -708,8 +720,8 @@ export default function App() {
         <>
             <div
                 className={`min-h-screen flex justify-center transition-colors ${
-                    isLight ? 'bg-slate-100 text-slate-900' : 'bg-[#0c111d] text-slate-100'
-                }`}
+                    isThemeSwitching ? 'theme-switching' : ''
+                } ${isLight ? 'bg-slate-100 text-slate-900' : 'bg-[#0c111d] text-slate-100'}`}
             >
                 <div
                     className={`w-full max-w-md min-h-screen flex flex-col pb-28 relative border-x ${
@@ -793,7 +805,7 @@ export default function App() {
                                     />{' '}
                                     {isOnline ? 'Online' : 'Offline'}
                                     {isOnline && '\u00A0\u00A0&'}
-                                    <span className="-ml-px">
+                                    <span className="ml-0.75">
                                         <button
                                             type="button"
                                             onClick={() => setShowLicenseModal(true)}
@@ -813,7 +825,7 @@ export default function App() {
 
                                 <button
                                     type="button"
-                                    onClick={() => setTheme(isLight ? 'dark' : 'light')}
+                                    onClick={toggleTheme}
                                     className={`inline-flex items-center gap-1 text-[10px] font-semibold px-2.5 py-1 rounded-full border shrink-0 cursor-pointer transition active:scale-95 ${
                                         isLight
                                             ? 'bg-slate-100 hover:bg-slate-200/80 text-slate-700 border-slate-200'
@@ -2136,6 +2148,7 @@ export default function App() {
                 </div>
 
                 <LicenseLockModal
+                    isLight={isLight}
                     isOpen={showLicenseModal || isAppLocked}
                     canDismiss={!isAppLocked}
                     reason={
