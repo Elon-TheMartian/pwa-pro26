@@ -64,3 +64,8 @@ body,
     transition-property: none !important;
     animation-duration: 0.01ms !important;
 }
+/* Instant theme switching */
+.theme-switching,
+.theme-switching * {
+    transition: none !important;
+}
